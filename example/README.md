@@ -1,2 +1,8 @@
+To build the example application:
 
-docker run -t -i --mount type=bind,src=./,dst=/build gazzyt/raspi-crosscompile-vcpkg:0.1 sh
+```bash
+./raspi-build.sh
+cmake --preset x64-musl
+cmake --build --preset x64-musl
+exit
+```

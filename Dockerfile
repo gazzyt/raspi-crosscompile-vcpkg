@@ -48,5 +48,8 @@ RUN git clone --branch 2026.10.16 https://github.com/microsoft/vcpkg.git
 WORKDIR /opt/vcpkg
 ENV VCPKG_ROOT=/opt/vcpkg
 RUN ./bootstrap-vcpkg.sh
+RUN groupadd --gid 20000 vcpkg \
+    && chgrp -R vcpkg /opt/vcpkg \
+    && chmod -R g+rwX /opt/vcpkg
 RUN mkdir /build
 COPY --from=build /opt/toolchains/ /opt/toolchains/
