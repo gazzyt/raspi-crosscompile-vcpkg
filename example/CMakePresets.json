@@ -1,0 +1,57 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "musl-base",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "VCPKG_TARGET_TRIPLET": "${presetName}",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/${presetName}.cmake",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cmake/triplets"
+      },
+      "hidden": true
+    },
+    {
+      "name": "x64-musl",
+      "displayName": "x64 musl static",
+      "inherits": "musl-base"
+    },
+    {
+      "name": "arm64-musl",
+      "displayName": "ARM64 musl static",
+      "inherits": "musl-base"
+    },
+    {
+      "name": "armv7-musl",
+      "displayName": "ARMv7 musl static",
+      "inherits": "musl-base"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-musl",
+      "configurePreset": "x64-musl"
+    },
+    {
+      "name": "arm64-musl",
+      "configurePreset": "arm64-musl"
+    },
+    {
+      "name": "armv7-musl",
+      "configurePreset": "armv7-musl"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "x64-musl",
+      "configurePreset": "x64-musl",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
