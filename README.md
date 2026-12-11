@@ -9,11 +9,18 @@ Currently supports:
 * 64 bit ARM - for Raspberry PI 4 and later
 * 32 bit ARM - for older Raspberry PIs
 
+Software versions included
+==========================
+| Software  | Version    |
+|-----------|------------|
+| Ubuntu    | 26.04      |
+| Buildroot | 2026.08.2  |
+| Vcpkg     | 2026.10.16 |
 
 To build and push the container
 ======================
 ```bash
-docker build -t <you>/raspi-crosscompile-vcpkg:0.1 --push .
+docker build --no-cache -t <you>/raspi-crosscompile-vcpkg:0.1 --push .
 ```
 
 To use the container
