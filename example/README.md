@@ -41,7 +41,7 @@ docker buildx build --builder multiarch-builder --platform linux/amd64,linux/arm
 
 Once this succeeds you can inspect the tag locally by:
 ```bash
-docker image ls --tree"<YOU>/hello:0.1"
+docker image ls --tree "<YOU>/hello:0.1"
 ```
 
 You can run it by:
