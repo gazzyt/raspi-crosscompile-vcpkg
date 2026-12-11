@@ -1,4 +1,8 @@
-FROM ubuntu:26.04 AS build
+ARG UBUNTU_TAG=26.04
+ARG VCPKG_TAG=2026.10.16
+ARG BUILDROOT_TAG=2026.08.2
+
+FROM ubuntu:${UBUNTU_TAG} AS build
 LABEL description="Build container for cross-compilers"
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -10,13 +14,13 @@ RUN apt-get update && apt-get install -y \
     unzip \
     bc
 WORKDIR /build
-RUN wget https://buildroot.org/downloads/buildroot-2026.08.tar.xz && \
-    tar -xJf buildroot-2026.08.tar.xz
+RUN wget https://buildroot.org/downloads/buildroot-${BUILDROOT_TAG}.tar.xz && \
+    tar -xJf buildroot-${BUILDROOT_TAG}.tar.xz
 
-COPY ./config/arm64-musl/.config /build/buildroot-2026.08/build/arm64-musl/.config
-COPY ./config/armv7-musl/.config /build/buildroot-2026.08/build/armv7-musl/.config
-COPY ./config/x64-musl/.config /build/buildroot-2026.08/build/x64-musl/.config
-WORKDIR /build/buildroot-2026.08
+COPY ./config/arm64-musl/.config /build/buildroot-${BUILDROOT_TAG}/build/arm64-musl/.config
+COPY ./config/armv7-musl/.config /build/buildroot-${BUILDROOT_TAG}/build/armv7-musl/.config
+COPY ./config/x64-musl/.config /build/buildroot-${BUILDROOT_TAG}/build/x64-musl/.config
+WORKDIR /build/buildroot-${BUILDROOT_TAG}
 RUN make O=build/arm64-musl
 RUN make O=build/arm64-musl prepare-sdk
 RUN make O=build/armv7-musl
@@ -31,7 +35,7 @@ RUN mkdir -p /opt/toolchains \
     && cp -a ./build/x64-musl/host /opt/toolchains/x64-musl \
     && /opt/toolchains/x64-musl/relocate-sdk.sh
 
-FROM ubuntu:26.04 AS runtime
+FROM ubuntu:${UBUNTU_TAG} AS runtime
 LABEL description="Runtime container for cross-compilers"
 RUN apt-get update && apt-get install -y \
     cmake \
@@ -44,7 +48,7 @@ RUN apt-get update && apt-get install -y \
     pkg-config \
     build-essential
 WORKDIR /opt
-RUN git clone --branch 2026.10.16 https://github.com/microsoft/vcpkg.git
+RUN git clone --branch ${VCPKG_TAG} https://github.com/microsoft/vcpkg.git
 WORKDIR /opt/vcpkg
 ENV VCPKG_ROOT=/opt/vcpkg
 RUN ./bootstrap-vcpkg.sh
