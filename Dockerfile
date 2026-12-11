@@ -3,6 +3,7 @@ ARG VCPKG_TAG=2026.10.16
 ARG BUILDROOT_TAG=2026.08.2
 
 FROM ubuntu:${UBUNTU_TAG} AS build
+ARG BUILDROOT_TAG
 LABEL description="Build container for cross-compilers"
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -36,6 +37,7 @@ RUN mkdir -p /opt/toolchains \
     && /opt/toolchains/x64-musl/relocate-sdk.sh
 
 FROM ubuntu:${UBUNTU_TAG} AS runtime
+ARG VCPKG_TAG
 LABEL description="Runtime container for cross-compilers"
 RUN apt-get update && apt-get install -y \
     cmake \
