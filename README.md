@@ -14,7 +14,7 @@ Software versions included
 | Software  | Version    |
 |-----------|------------|
 | Ubuntu    | 26.04      |
-| Buildroot | 2026.08.2  |
+| Buildroot | 2026.11    |
 | Vcpkg     | 2026.10.16 |
 
 To build and push the container
