@@ -8,4 +8,4 @@ exec docker run --rm -it \
     --env HOME=/tmp \
     --mount "type=bind,src=$(pwd -P),dst=/build" \
     --workdir /build \
-    gazzyt/raspi-crosscompile-vcpkg:0.1 sh
+    gazzyt/raspi-crosscompile-vcpkg:0.1 bash
